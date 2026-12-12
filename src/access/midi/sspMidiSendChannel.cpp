@@ -16,6 +16,30 @@ sspMidiSendChannel::~sspMidiSendChannel()
 	stop();
 }
 
+void sspMidiSendChannel::sendMessage(std::string, ArgumentVector arguments)
+{
+	// Convert arguments to a vector of bytes
+	std::vector<juce::uint8> bytes;
+	bytes.reserve(arguments.size());
+
+	for (const auto& arg : arguments)
+	{
+		const int value = std::get<int>(arg);
+		// TODO: Need a better way to handle this, but for now just ignore values outside the MIDI range
+		if (value < 0 || value > 255) return;
+
+		bytes.push_back(static_cast<juce::uint8>(value));
+	}
+
+	if (!bytes.empty())
+	{
+		juce::MidiMessage message(bytes.data(), static_cast<int>(bytes.size()));
+		if (out_device_ != nullptr)
+			out_device_->sendMessageNow(message);
+	}
+}
+
+
 bool sspMidiSendChannel::play(const std::string& file_path, std::weak_ptr<sspValue> tempo_fac)
 {
 	juce::File file(file_path);

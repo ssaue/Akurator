@@ -10,6 +10,8 @@ add_library(players-lib
     sspDistributionPlayer.h
     sspIndexPlayer.cpp 
     sspIndexPlayer.h	
+    sspMidiEventPlayer.cpp 
+    sspMidiEventPlayer.h 
     sspMidiPlayer.cpp 
     sspMidiPlayer.h 
     sspOSCPlayer.cpp 

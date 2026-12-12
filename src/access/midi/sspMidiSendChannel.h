@@ -23,7 +23,7 @@ public:
 	sspMidiSendChannel& operator= (const sspMidiSendChannel& obj) = delete;
 	virtual ~sspMidiSendChannel();
 
-	void sendMessage(std::string, std::vector<ArgumentType>) override {}
+	void sendMessage(std::string, std::vector<ArgumentType>) override;
 	bool play(const std::string& file_path, std::weak_ptr<sspValue> tempo_fac) final;
 	void stop() override;
 

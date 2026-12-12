@@ -18,7 +18,7 @@ namespace {
 	template<class... Ts> overloaded(Ts...)->overloaded<Ts...>;
 }
 
-void sspOscSendChannel::sendMessage(std::string address, std::vector<ArgumentType> arguments)
+void sspOscSendChannel::sendMessage(std::string address, ArgumentVector arguments)
 {
 	OSCAddressPattern pattern(address);
 	OSCMessage message(pattern);

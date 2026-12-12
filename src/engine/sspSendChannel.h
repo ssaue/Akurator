@@ -22,13 +22,14 @@ class sspSendChannel
 {
 public:
 	using ArgumentType = std::variant<int, double, std::string>;
+	using ArgumentVector = std::vector<ArgumentType>;
 
 	sspSendChannel() = default;
 	sspSendChannel(const sspSendChannel& obj) = delete;
 	sspSendChannel& operator= (const sspSendChannel& obj) = delete;
 	virtual ~sspSendChannel() {}
 
-	virtual void sendMessage(std::string address, std::vector<ArgumentType> arguments = std::vector<ArgumentType>()) = 0;
+	virtual void sendMessage(std::string address, ArgumentVector arguments = ArgumentVector()) = 0;
 	virtual bool play(const std::string& file_path, std::weak_ptr<sspValue> tempo_fac) = 0;
 	virtual void stop() = 0;
 

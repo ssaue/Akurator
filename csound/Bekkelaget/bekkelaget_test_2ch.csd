@@ -32,7 +32,7 @@ alwayson "Outputfilters"
 instr Hall_kaskade_test
 	  kTrig init 1
 	  Sfile = "C:/Bekkelaget/Lyder/Syntetisk/Normal lang syntetisk/LS1_glasstroll.wav"
-	  String sprintfk "i \"Hall_kaskade\" 0 1 %d \"%s\" ", 1, Sfile
+	  String sprintfk "i \"Hall_kaskade\" 0 1 %d \"%s\" %f ", 1, Sfile, 1.0
      printks("%s\n", 1, String)
 	  scoreline String, kTrig
 	  kTrig = 0
@@ -41,7 +41,7 @@ endin
 instr Tunnel_kaskade_test
 	  kTrig init 1
 	  Sfile = "C:/Bekkelaget/Lyder/Syntetisk/Normal lang syntetisk/LS1_glasstroll.wav"
-	  String sprintfk "i \"Tunnel_kaskade\" 0 1 %d \"%s\" ", 1, Sfile
+	  String sprintfk "i \"Tunnel_kaskade\" 0 1 %d \"%s\" %f ", 1, Sfile, 1.0
      printks("%s\n", 1, String)
 	  scoreline String, kTrig
 	  kTrig = 0
@@ -205,27 +205,27 @@ instr Outputfilters	; Pre-filtering the loudspeakers
 		chnclear "hall_3"
 		
 		a12	chnget "hall_4"
-		a12 tone a12, iDNH
+		a12 atone a12, iDNH
 		outch 2, a12
 		chnclear "hall_4"
 
 		a13	chnget "hall_5"
-		a13 tone a13, iDNH
+		a13 atone a13, iDNH
 		outch 1, a13
 		chnclear "hall_5"
 
 		a14	chnget "hall_6"
-		a14 tone a14, iDNH
+		a14 atone a14, iDNH
 		outch 2, a14
 		chnclear "hall_6"
 
 		a15	chnget "hall_7"
-		a15 tone a15, iDNH
+		a15 atone a15, iDNH
 		outch 1, a15
 		chnclear "hall_7"
 
 		a16	chnget "hall_8"
-		a16 tone a16, iDNH
+		a16 atone a16, iDNH
 		outch 2, a16
 		chnclear "hall_8"
 

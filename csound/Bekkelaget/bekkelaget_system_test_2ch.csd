@@ -22,22 +22,20 @@ instr 10
 		iStartChannel = 9
 		iEndChannel = 13
 		
+		iBegin = iStartChannel * 10 - 5
+		iEnd = iEndChannel * 10 + 5		
+		
 		loop:
           timout    0, iFilLen, play
           reinit    loop
 		play:
-
-;		Mono
-;		a1 soundin Sfile
-;		denorm a1
-;		aSnd = iamp * a1
 
 ;		Stereo
 		a1,a2 soundin Sfile
 		denorm a1,a2
 		aSnd = iamp * a1 + iamp * a2
 
-		kAzim      line       iStartChannel*10, iFilLen, iEndChannel*10
+		kAzim      line       iBegin, iFilLen, iEnd
 		a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19  vbap aSnd, kAzim, 0, 0, 1
 
 		chnmix		a1, "chn_1"
@@ -122,27 +120,27 @@ instr Outputfilters	; Pre-filtering the loudspeakers
 		chnclear "chn_11"
 		
 		a12	chnget "chn_12"
-		a12 tone a12, iDNH
+		a12 atone a12, iDNH
 		outch 2, a12
 		chnclear "chn_12"
 
 		a13	chnget "chn_13"
-		a13 tone a13, iDNH
+		a13 atone a13, iDNH
 		outch 1, a13
 		chnclear "chn_13"
 
 		a14	chnget "chn_14"
-		a14 tone a14, iDNH
+		a14 atone a14, iDNH
 		outch 2, a14
 		chnclear "chn_14"
 
 		a15	chnget "chn_15"
-		a15 tone a15, iDNH
+		a15 atone a15, iDNH
 		outch 1, a15
 		chnclear "chn_15"
 
 		a16	chnget "chn_16"
-		a16 tone a16, iDNH
+		a16 atone a16, iDNH
 		outch 2, a16
 		chnclear "chn_16"
 

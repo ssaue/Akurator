@@ -14,10 +14,12 @@ vbaplsinit 2.01, 19, 10, 20, 30, 40, 50, 60, 70 ,80, 90, 100, 110, 120, 130, 140
 alwayson "Outputfilters"
 
 instr 10
-		Sfile = "C:/Develop/Akurator/csound/Give_me_the_night.wav"
+		Sfile = "C:/Bekkelaget/Tester/Give_me_the_night.wav"
 		iFilLen filelen Sfile
 		iamp = 0.25
-		
+
+		// This is where the range of channels is specified.
+		// Should be the only thing necessary to modify in this test code		
 		iStartChannel = 9
 		iEndChannel = 13
 		
@@ -119,27 +121,27 @@ instr Outputfilters	; Pre-filtering the loudspeakers
 		chnclear "chn_11"
 		
 		a12	chnget "chn_12"
-		a12 tone a12, iDNH
+		a12 atone a12, iDNH
 		outch 12, a12
 		chnclear "chn_12"
 
 		a13	chnget "chn_13"
-		a13 tone a13, iDNH
+		a13 atone a13, iDNH
 		outch 13, a13
 		chnclear "chn_13"
 
 		a14	chnget "chn_14"
-		a14 tone a14, iDNH
+		a14 atone a14, iDNH
 		outch 14, a14
 		chnclear "chn_14"
 
 		a15	chnget "chn_15"
-		a15 tone a15, iDNH
+		a15 atone a15, iDNH
 		outch 15, a15
 		chnclear "chn_15"
 
 		a16	chnget "chn_16"
-		a16 tone a16, iDNH
+		a16 atone a16, iDNH
 		outch 16, a16
 		chnclear "chn_16"
 

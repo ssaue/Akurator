@@ -26,7 +26,7 @@ cont:
 			;mono signal
 			aSnd soundin p5
 			denorm aSnd
-			aSnd = kamp * aSnd
+			aSnd = 2.0 * kamp * aSnd
 			chnmix aSnd, String
 		else
 			;stereo signal

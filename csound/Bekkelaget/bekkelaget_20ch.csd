@@ -104,58 +104,44 @@ next:
 
   kk OSClisten gi_osc_handle, "/channel/fadein", "iif", kBusID, kID, kArg1
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 20 0 %f %d 1.0", kArg1, kID
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 20, 0, kArg1, kID, 1.0
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/channel/fadeout", "iif", kBusID, kID, kArg1
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 20 0 %f %d 0.0", kArg1, kID
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 20, 0, kArg1, kID, 0.0
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/channel/vol/abs", "iiff", kBusID, kID, kArg1, kArg2
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 30 0 %f %d %f", kArg2, kID, kArg1
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 30, 0, kArg2, kID, kArg1
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/channel/vol/rel", "iiff", kBusID, kID, kArg1, kArg2
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 35 0 %f %d %f", kArg2, kID, kArg1
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 35, 0, kArg2, kID, kArg1
     kgoto next
   endif
 
 
   kk OSClisten gi_osc_handle, "/bus/fadein", "iif", kBusID, kID, kArg1
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 40 0 %f %d 1.0", kArg1, kID
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 40, 0, kArg1, kID, 1.0
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/bus/fadeout", "iif", kBusID, kID, kArg1
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 40 0 %f %d 0.0", kArg1, kID
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 40, 0, kArg1, kID, 0.0
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/bus/vol/abs", "iiff", kBusID, kID, kArg1, kArg2
   if (kk == 1 && kID < giIDs) then
-    String sprintfk "i 50 0 %f %d %f", kArg2, kID, kArg1
-    printks("%s\n", 1, String)
-	  scoreline String, 1
+    event "i", 50, 0, kArg2, kID, kArg1
     kgoto next
   endif
 
@@ -288,27 +274,27 @@ instr Outputfilters	; Pre-filtering the loudspeakers
 		chnclear "hall_3"
 		
 		a12	chnget "hall_4"
-		a12 tone a12, iDNH
+		a12 atone a12, iDNH
 		outch 12, a12
 		chnclear "hall_4"
 
 		a13	chnget "hall_5"
-		a13 tone a13, iDNH
+		a13 atone a13, iDNH
 		outch 13, a13
 		chnclear "hall_5"
 
 		a14	chnget "hall_6"
-		a14 tone a14, iDNH
+		a14 atone a14, iDNH
 		outch 14, a14
 		chnclear "hall_6"
 
 		a15	chnget "hall_7"
-		a15 tone a15, iDNH
+		a15 atone a15, iDNH
 		outch 15, a15
 		chnclear "hall_7"
 
 		a16	chnget "hall_8"
-		a16 tone a16, iDNH
+		a16 atone a16, iDNH
 		outch 16, a16
 		chnclear "hall_8"
 

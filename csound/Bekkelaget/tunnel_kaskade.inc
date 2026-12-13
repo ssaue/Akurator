@@ -2,6 +2,10 @@ instr Tunnel_kaskade
 		iID = p4
 		iFilLen filelen p5
 		p3	= iFilLen
+		
+		iOneWayDuration = 5
+		kFreq init p6 / (2 * iOneWayDuration)
+				
 		if (gkStop[iID] < 1) kgoto continue
 				turnoff
 
@@ -19,7 +23,8 @@ cont:
 		denorm a1, a2
 		aSnd = kamp * a1 + kamp * a2
 
-		kAzim      line       0, p3, 175
+;		kAzim      line       0, p3, 175
+		kAzim loopseg kFreq, 0, 0, 0, 1, 0, 20, 175, 2, 175, 20, 0, 1
 		a1, a2, a3, a4, a5, a6, a7, a8  vbap aSnd, kAzim, 0, 0, 1
 
 		chnmix		a1, "tunnel_1"

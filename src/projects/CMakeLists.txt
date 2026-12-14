@@ -6,10 +6,12 @@ add_library(project-lib
     STATIC
     Bekkelaget.cpp 
     Bekkelaget.h 
-    HMM.cpp 
-    HMM.h 
     BlankProject.cpp 
     BlankProject.h 
+    HMM.cpp 
+    HMM.h 
+    Realfag.cpp 
+    Realfag.h 
     Storedal.cpp 
     Storedal.h 
 )

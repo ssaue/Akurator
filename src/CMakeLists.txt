@@ -169,6 +169,8 @@ PRIVATE
     projects/BlankProject.h 
     projects/HMM.cpp 
     projects/HMM.h 
+    projects/Realfag.cpp 
+    projects/Realfag.h 
     projects/Storedal.cpp 
     projects/Storedal.h 
 )

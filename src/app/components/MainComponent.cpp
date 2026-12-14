@@ -15,14 +15,17 @@
 #include "app/sspCommandIDs.h"
 
 // TODO: Find a more elegant way to solve building different projects
-//#define BUILD_STOREDAL 1
 //#define BUILD_BEKKELAGET 1
-#define BUILD_HMM 1
+//#define BUILD_HMM 1
+#define BUILD_REALFAG 1
+//#define BUILD_STOREDAL 1
 
 #ifdef BUILD_STOREDAL
 #include "projects/Storedal.h"
 #elif BUILD_BEKKELAGET
 #include "projects/Bekkelaget.h"
+#elif BUILD_REALFAG
+#include "projects/Realfag.h"
 #elif BUILD_HMM
 #include "projects/HMM.h"
 #else
@@ -217,6 +220,8 @@ void MainComponent::onNew()
 	Bekkelaget::buildContent(domain_.get());
 #elif BUILD_HMM
 	HMM::buildContent(domain_.get());
+#elif BUILD_REALFAG
+	Realfag::buildContent(domain_.get());
 #else
 	BlankProject::buildContent(domain_.get());
 #endif

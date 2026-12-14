@@ -278,35 +278,35 @@ instr Outputfilters
 		chnclear "rom2_4"
 
 		a17	chnget "rom3_1"
-		outch 13, a17
+		outch 17, a17
 		chnclear "rom3_1"
 
 		a18	chnget "rom3_2"
-		outch 14, a18
+		outch 18, a18
 		chnclear "rom3_2"
 
 		a19	chnget "rom3_3"
-		outch 15, a19
+		outch 19, a19
 		chnclear "rom3_3"
 
 		a20	chnget "vegg_1"
-		outch 16, a20
+		outch 20, a20
 		chnclear "vegg_1"
 		
 		a21	chnget "vegg_2"
-		outch 17, a21
+		outch 21, a21
 		chnclear "vegg_1"
 
 		a22	chnget "vegg_3"
-		outch 18, a22
+		outch 22, a22
 		chnclear "vegg_1"
 
 		a23	chnget "vegg_4"
-		outch 19, a23
+		outch 23, a23
 		chnclear "vegg_1"
 
 		a24	chnget "vegg_5"
-		outch 19, a24
+		outch 24, a24
 		chnclear "vegg_1"
 		
 endin
@@ -319,6 +319,7 @@ f 0 z ; run "forever"
 e
 </CsScore>
 </CsoundSynthesizer>
+
 
 
 

@@ -29,5 +29,6 @@ private:
 	static void buildNeonLayer(sspDomainData* domain);
 
 	static void buildStartList(sspDomainData* domain);
+	static void buildTriggerList(sspDomainData* domain);
 	static void buildUserOutput(sspDomainData* domain);
 };

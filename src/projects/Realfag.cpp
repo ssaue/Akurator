@@ -50,6 +50,7 @@ void Realfag::buildContent(sspDomainData* domain)
 	buildNeonLayer(domain);
 
     buildStartList(domain);
+	buildTriggerList(domain);
     buildUserOutput(domain);
 }
 
@@ -932,7 +933,6 @@ void Realfag::buildNeonLayer(sspDomainData* domain)
     task->setPlayer(evt_player);
     task->setPriority(sspPlayTask::Priority::Cancel);
     domain->getPlaytasks().push_back(task);
-
 }
 
 
@@ -1309,6 +1309,67 @@ void Realfag::buildStartList(sspDomainData* domain)
 
     //auto startlist = domain->getStartList();
     //startlist->add(domain->getConditionals()[0], msglist);
+}
+
+void Realfag::buildTriggerList(sspDomainData* domain)
+{
+	// The trigger list is used to send messages to the timeline when a condition changes state. 
+    // In this case, we want to mute the bass audio stream when the minute is greater than 15, 
+    // and unmute it when the minute is less than 15.
+
+    auto cond = std::make_shared<sspMinuteCompare>();
+    cond->setName("Minute < 15");
+    cond->setMinutes(15);
+    cond->setRelationship(sspMinuteCompare::Relation::Before);
+    domain->getConditionals().push_back(cond);
+
+    auto trigger_unmute = std::make_shared<sspTrigger>();
+    trigger_unmute->setName("Minute < 15");
+    trigger_unmute->setConditional(cond);
+    trigger_unmute->setChange(sspTrigger::Trigger::True);
+    domain->getConditionals().push_back(trigger_unmute);
+
+    auto trigger_mute = std::make_shared<sspTrigger>();
+    trigger_mute->setName("Minute > 15");
+    trigger_mute->setConditional(cond);
+    trigger_mute->setChange(sspTrigger::Trigger::False);
+    domain->getConditionals().push_back(trigger_mute);
+
+    // Mute message
+    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Mute);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[2]);
+
+    auto msglist = std::make_shared<sspMessageList>();
+    msglist->add(std::move(msg_recv));
+
+    auto mute_msglist = std::make_shared<sspConditionalMsgList>();
+    mute_msglist->add(domain->getConditionals()[0], msglist);
+
+    auto trigger_list = domain->getTriggerList();
+    trigger_list->add(trigger_mute, mute_msglist);
+
+
+    // Unmute message
+	msg_recv.reset(new sspMessageWithReceiver());
+	{
+		sspMessage& msg = msg_recv->getMessage();
+		msg.setTime(domain->getValues()[0]);
+		msg.setType(sspMessage::Type::Unmute);
+	}
+	msg_recv->setReceiver(domain->getTimelines()[2]);
+
+    msglist.reset(new sspMessageList());
+	msglist->add(std::move(msg_recv));
+
+    auto unmute_msglist = std::make_shared<sspConditionalMsgList>();
+    unmute_msglist->add(domain->getConditionals()[0], msglist);
+
+    trigger_list->add(trigger_unmute, unmute_msglist);
 }
 
 void Realfag::buildUserOutput(sspDomainData* domain)

@@ -52,9 +52,18 @@ next:
   kosc_count OSCcount
   if (kosc_count == 0) kgoto end
 
-  kk OSClisten gi_osc_handle, "/play/rommene", "iisif", kBusID, kChID, Sfile, kArg1, kArg2
+  ; Bass layer. Parameters: Audio file path and room (1 - 3)
+  kk OSClisten gi_osc_handle, "/play/bass", "iisf", kBusID, kChID, Sfile, kArg1
   if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Rommene\" 0 1 %d \"%s\" %d %f", kChID, Sfile
+				String sprintfk "i \"Bass\" 0 1 %d \"%s\" %d", kBusID, kChID, Sfile, int(kArg1)
+     printks("%s\n", 1, String)
+				scoreline String, 1
+    kgoto next
+  endif
+
+  kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && < giChannels) then
+				String sprintfk "i \"Rommene\" 0 1 %d \"%s\" %d %f", kChID, Sfile, int(kArg1), kArg2
      printks("%s\n", 1, String)
 				scoreline String, 1
     kgoto next
@@ -62,7 +71,7 @@ next:
   
   kk OSClisten gi_osc_handle, "/play/gangene", "iisf", kBusID, kChID, Sfile, kArg1
   if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Gangene\" 0 1 %d \"%s\" %f", kChID, Sfile
+				String sprintfk "i \"Gangene\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
      printks("%s\n", 1, String)
 				scoreline String, 1
     kgoto next
@@ -70,21 +79,12 @@ next:
 
   kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1
   if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Veggen\" 0 1 %d \"%s\" %f", kChID, Sfile
+				String sprintfk "i \"Veggen\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
      printks("%s\n", 1, String)
 				scoreline String, 1
     kgoto next
   endif
   
-  ; Bass layer. Parameters: Audio file path and room (1 - 3)
-  kk OSClisten gi_osc_handle, "/play/bass", "iisi", kBusID, kChID, Sfile, kArg1
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Bass\" 0 1 %d \"%s\" %d", kBusID, kChID, Sfile, kArg1
-     printks("%s\n", 1, String)
-				scoreline String, 1
-    kgoto next
-  endif
-
   ; Volume adjustments on channels
   kk OSClisten gi_osc_handle, "/channel/fadein", "iif", kBusID, kChID, kArg1
   if (kk == 1 && kChID < giChannels) then

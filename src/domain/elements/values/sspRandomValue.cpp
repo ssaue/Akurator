@@ -11,6 +11,7 @@
 #include "sspRandomValue.h"
 #include "access/sspLogging.h"
 
+#include <cmath>
 #include <random>
 
 namespace {
@@ -20,7 +21,7 @@ namespace {
 }
 
 sspRandomValue::sspRandomValue()
-	: sspValue(), low_(), high_()
+	: sspValue(), low_(), high_(), random_int_(false)
 {
 }
 
@@ -28,14 +29,26 @@ double sspRandomValue::getValue() const
 {
 	auto low = low_->getValue();
 	auto high = high_->getValue();
+
+	if (random_int_) {
+		auto integerLow = static_cast<int>(std::round(low));
+		auto integerHigh = static_cast<int>(std::round(high));
+		if (integerLow <= integerHigh) {
+			std::uniform_int_distribution<int> dist(integerLow, integerHigh);
+			return static_cast<double>(dist(random_generator));
+		}
+
+		std::uniform_int_distribution<int> dist(integerHigh, integerLow);
+		return static_cast<double>(dist(random_generator));
+	}
+
 	if (low < high) {
 		std::uniform_real_distribution<double> dist(low, high);
 		return dist(random_generator);
 	}
-	else {
-		std::uniform_real_distribution<double> dist(high, low);
-		return dist(random_generator);
-	}
+
+	std::uniform_real_distribution<double> dist(high, low);
+	return dist(random_generator);
 }
 
 bool sspRandomValue::verify(int & nErrors, int & nWarnings) const

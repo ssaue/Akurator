@@ -15,6 +15,7 @@
 #include "sspDistributionPlayer.h"
 #include "sspIndexPlayer.h"
 #include "sspMidiPlayer.h"
+#include "sspMidiEventPlayer.h"
 #include "sspOSCPlayer.h"
 #include "sspRandomPlayer.h"
 #include "sspSequentialPlayer.h"

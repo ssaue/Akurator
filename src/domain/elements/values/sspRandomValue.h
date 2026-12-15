@@ -17,6 +17,7 @@ class sspRandomValue : public sspValue
 {
 	std::shared_ptr<sspValue> low_;
 	std::shared_ptr<sspValue> high_;
+	bool random_int_;		// If true, then return random integer value between low and high, otherwise return random double value
 	
 	friend class boost::serialization::access;
 	template <typename Archive>
@@ -24,6 +25,7 @@ class sspRandomValue : public sspValue
 		ar & BOOST_SERIALIZATION_BASE_OBJECT_NVP(sspValue);
 		ar & BOOST_SERIALIZATION_NVP(low_);
 		ar & BOOST_SERIALIZATION_NVP(high_);
+		ar & BOOST_SERIALIZATION_NVP(random_int_);
 	}
 
 public:
@@ -39,8 +41,10 @@ public:
 	// Accessors
 	void setLow(std::shared_ptr<sspValue> value) { low_ = std::move(value); }
 	void setHigh(std::shared_ptr<sspValue> value) { high_ = std::move(value); }
+	void setRandomInt(bool random_int) { random_int_ = random_int; }
 
 	std::shared_ptr<sspValue> getLow() const { return low_; }
-	std::shared_ptr<sspValue> getHIgh() const { return high_; }
+	std::shared_ptr<sspValue> getHigh() const { return high_; }
+	bool getRandomInt() const { return random_int_; }
 };
 

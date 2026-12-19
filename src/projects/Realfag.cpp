@@ -1353,7 +1353,6 @@ void Realfag::buildTriggerList(sspDomainData* domain)
     auto trigger_list = domain->getTriggerList();
     trigger_list->add(trigger_mute, mute_msglist);
 
-
     // Unmute message
 	msg_recv.reset(new sspMessageWithReceiver());
 	{

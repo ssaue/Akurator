@@ -30,11 +30,10 @@ gi_osc_handle OSCinit giOSCreceive
 
 ; VBAP
 ; "Glassrom (sirkulær forflytning"
-vbaplsinit 2.01, 4, 0, -45, 45, 135, -135 
+vbaplsinit 2.01, 4, -45, 45, 135, -135 
 
-; "Vegg (simulerer lineær forflytning)"
-vbaplsinit 2.02, 5, 0, 22.5, 45, 67.5, 90 
-
+; "Kafe (sirkulær forflytning)"
+vbaplsinit 2.02, 3, 0, -120, 0, 120
 
 alwayson "Listener"
 alwayson "Outputfilters"
@@ -61,15 +60,8 @@ next:
     kgoto next
   endif
 
-  kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Rommene\" 0 1 %d \"%s\" %d %f", kChID, Sfile, int(kArg1), kArg2
-     printks("%s\n", 1, String)
-				scoreline String, 1
-    kgoto next
-  endif
-  
-  kk OSClisten gi_osc_handle, "/play/gangene", "iisf", kBusID, kChID, Sfile, kArg1
+  ; Distribution hallway. Parameters: Audio file path and movement speed (kArg2 ignored)
+  kk OSClisten gi_osc_handle, "/play/gangene", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
   if (kk == 1 && kBusID < giBuses && < giChannels) then
 				String sprintfk "i \"Gangene\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
      printks("%s\n", 1, String)
@@ -77,14 +69,33 @@ next:
     kgoto next
   endif
 
-  kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1
+  ; Distribution rooms. Parameters: Audio file path, movement speed and room (2 or 3)
+kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && < giChannels) then
+				String sprintfk "i \"Rommene\" 0 1 %d \"%s\" %f %d", kChID, Sfile, kArg1, int(kArg2)
+     printks("%s\n", 1, String)
+				scoreline String, 1
+    kgoto next
+  endif
+
+  ; Distribution café area. Parameters: Audio file path and movement speed (kArg2 ignored)
+    kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && < giChannels) then
+				String sprintfk "i \"Kafe\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
+     printks("%s\n", 1, String)
+				scoreline String, 1
+    kgoto next
+  endif
+  
+  ; Distribution wall. Parameters: Audio file path and movement speed (kArg2 ignored)
+    kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
   if (kk == 1 && kBusID < giBuses && < giChannels) then
 				String sprintfk "i \"Veggen\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
      printks("%s\n", 1, String)
 				scoreline String, 1
     kgoto next
   endif
-
+  
   ; Volume adjustments on channels
   kk OSClisten gi_osc_handle, "/channel/fadein", "iif", kBusID, kChID, kArg1
   if (kk == 1 && kChID < giChannels) then
@@ -319,6 +330,7 @@ f 0 z ; run "forever"
 e
 </CsScore>
 </CsoundSynthesizer>
+
 
 
 

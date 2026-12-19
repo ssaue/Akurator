@@ -1,4 +1,4 @@
-instr Rommene
+instr Kafe
 		iBusID = p4
 		iChID = p5
 		iFilLen filelen p6

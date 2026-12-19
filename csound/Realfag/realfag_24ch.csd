@@ -1,6 +1,6 @@
 <CsoundSynthesizer>
 <CsOptions>
--odac6
+-odac0
 </CsOptions>
 <CsInstruments>
 
@@ -16,9 +16,9 @@ seed 0
 giChannels init 30
 giBuses init 10
 
-gkChVol[] init giIDs
-gkChFade[] init giIDs
-gkChStop[] init giIDs 
+gkChVol[] init giChannels
+gkChFade[] init giChannels
+gkChStop[] init giChannels 
 
 gkBusVol[] init giBuses
 gkBusFade[] init giBuses
@@ -53,46 +53,48 @@ next:
 
   ; Bass layer. Parameters: Audio file path and room (1 - 3)
   kk OSClisten gi_osc_handle, "/play/bass", "iisf", kBusID, kChID, Sfile, kArg1
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Bass\" 0 1 %d \"%s\" %d", kBusID, kChID, Sfile, int(kArg1)
-     printks("%s\n", 1, String)
-				scoreline String, 1
+  if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
+    kRoom = int(kArg1)
+		String sprintfk "i \"Bass\" 0 1 %d %d \"%s\" %d", kBusID, kChID, Sfile, kRoom
+    printks("%s\n", 1, String)
+		scoreline String, 1
     kgoto next
   endif
 
   ; Distribution hallway. Parameters: Audio file path and movement speed (kArg2 ignored)
-  kk OSClisten gi_osc_handle, "/play/gangene", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Gangene\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
-     printks("%s\n", 1, String)
-				scoreline String, 1
+  kk OSClisten gi_osc_handle, "/play/gangene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
+		String sprintfk "i \"Gangene\" 0 1 %d %d \"%s\" %f", kBusID, kChID, Sfile, kArg1
+    printks("%s\n", 1, String)
+		scoreline String, 1
     kgoto next
   endif
 
   ; Distribution rooms. Parameters: Audio file path, movement speed and room (2 or 3)
-kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Rommene\" 0 1 %d \"%s\" %f %d", kChID, Sfile, kArg1, int(kArg2)
-     printks("%s\n", 1, String)
-				scoreline String, 1
+  kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
+    kRoom = int(kArg1)
+		String sprintfk "i \"Rommene\" 0 1 %d %d \"%s\" %f %d", kBusID, kChID, Sfile, kArg1, kRoom
+    printks("%s\n", 1, String)
+		scoreline String, 1
     kgoto next
   endif
 
   ; Distribution café area. Parameters: Audio file path and movement speed (kArg2 ignored)
-    kk OSClisten gi_osc_handle, "/play/kafe", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Kafe\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
-     printks("%s\n", 1, String)
-				scoreline String, 1
+  kk OSClisten gi_osc_handle, "/play/kafe", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
+		String sprintfk "i \"Kafe\" 0 1 %d %d \"%s\" %f", kBusID, kChID, Sfile, kArg1
+    printks("%s\n", 1, String)
+		scoreline String, 1
     kgoto next
   endif
   
   ; Distribution wall. Parameters: Audio file path and movement speed (kArg2 ignored)
-    kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
-  if (kk == 1 && kBusID < giBuses && < giChannels) then
-				String sprintfk "i \"Veggen\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
-     printks("%s\n", 1, String)
-				scoreline String, 1
+  kk OSClisten gi_osc_handle, "/play/veggen", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
+  if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
+		String sprintfk "i \"Veggen\" 0 1 %d %d \"%s\" %f", kBusID, kChID, Sfile, kArg1
+    printks("%s\n", 1, String)
+		scoreline String, 1
     kgoto next
   endif
   
@@ -209,6 +211,7 @@ endin
 #include "veggen.inc"
 #include "gangene.inc"
 #include "rommene.inc"
+#include "kafe.inc"
 
 instr Outputfilters	
   
@@ -306,19 +309,19 @@ instr Outputfilters
 		
 		a21	chnget "vegg_2"
 		outch 21, a21
-		chnclear "vegg_1"
+		chnclear "vegg_2"
 
 		a22	chnget "vegg_3"
 		outch 22, a22
-		chnclear "vegg_1"
+		chnclear "vegg_3"
 
 		a23	chnget "vegg_4"
 		outch 23, a23
-		chnclear "vegg_1"
+		chnclear "vegg_4"
 
 		a24	chnget "vegg_5"
 		outch 24, a24
-		chnclear "vegg_1"
+		chnclear "vegg_5"
 		
 endin
 
@@ -330,6 +333,8 @@ f 0 z ; run "forever"
 e
 </CsScore>
 </CsoundSynthesizer>
+
+
 
 
 

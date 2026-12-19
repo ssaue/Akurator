@@ -4,18 +4,18 @@ instr Bass
 		iFilLen filelen p6
 		iRoom = p7
 		p3	= iFilLen
-		if (gkChStop[iChID] < 1) kgoto continue
+		if (gkChStop[iChID] < 1) kgoto cont1
 				turnoff
 
-continue: 
+cont1: 
 		krel init 0	
 		krel release
-		if (krel < 1) kgoto cont
+		if (krel < 1) kgoto cont2
 			 ktrig init 1
 			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
-cont:
+cont2:
 		kamp = gkChVol[iChID] * gkChFade[iChID] * gkBusVol[iBusID] * gkBusFade[iBusID] * 0.5
 		a1,a2 soundin p6
 		denorm a1,a2

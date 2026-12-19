@@ -12,36 +12,41 @@ instr Veggen
 		p3	= iFilLen
 		
 		iChangeInterval = 7
-		kFreq init p7 / iChangeInterval
+		iFreq init p7 / iChangeInterval
 				
-		if (gkStop[iID] < 1) kgoto continue
+		if (gkChStop[iChID] < 1) kgoto cont1
 				turnoff
 
-continue: 
+cont1: 
 		krel init 0	
 		krel release
-		if (krel < 1) kgoto cont
+		if (krel < 1) kgoto cont2
 			 ktrig init 1
 			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
-cont:
+cont2:
 		kamp = gkChVol[iChID] * gkChFade[iChID] * gkBusVol[iBusID] * gkBusFade[iBusID] * 0.5
 		a1 soundin p6
 		denorm a1
 		aSnd = kamp * a1
 		
     ; Vertical Pentagon Coordinates (Point-Up)
-    kX1 =  0.000  |  kY1 =  1.000   ; Top peak
-    kX2 =  0.951  |  kY2 =  0.309   ; Upper-right
-    kX3 =  0.588  |  kY3 = -0.809   ; Lower-right
-    kX4 = -0.588  |  kY4 = -0.809   ; Lower-left
-    kX5 = -0.951  |  kY5 =  0.309   ; Upper-left
+    kX1 =  0.000
+    kY1 =  1.000   ; Top peak
+    kX2 =  0.951
+    kY2 =  0.309   ; Upper-right
+    kX3 =  0.588
+    kY3 = -0.809   ; Lower-right
+    kX4 = -0.588
+    kY4 = -0.809   ; Lower-left
+    kX5 = -0.951
+    kY5 =  0.309   ; Upper-left
 
     ; Random trajectory scaled by iTrajSpeed (p6)
     ; Uses a +/- 30% organic speed window around iTrajSpeed so motion stays natural
-    kAngle  rspline -3.14159, 3.14159, iTrajSpeed * 0.7, iTrajSpeed * 1.3
-    kRadius rspline 0.0, 0.95, iTrajSpeed * 0.8, iTrajSpeed * 1.4
+    kAngle  rspline -3.14159, 3.14159, iFreq * 0.7, iFreq * 1.3
+    kRadius rspline 0.0, 0.95, iFreq * 0.8, iFreq * 1.4
     
     kSrcX = kRadius * cos(kAngle)
     kSrcY = kRadius * sin(kAngle)

@@ -7,18 +7,18 @@ instr Gangene
 		iOneWayDuration = 30
 		kFreq init p7 / (2 * iOneWayDuration)
 				
-		if (gkStop[iID] < 1) kgoto continue
+		if (gkChStop[iChID] < 1) kgoto cont1
 				turnoff
 
-continue: 
+cont1: 
 		krel init 0	
 		krel release
-		if (krel < 1) kgoto cont
+		if (krel < 1) kgoto cont2
 			 ktrig init 1
 			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
-cont:
+cont2:
 		kamp = gkChVol[iChID] * gkChFade[iChID] * gkBusVol[iBusID] * gkBusFade[iBusID] * 0.5
 		a1 soundin p6
 		denorm a1
@@ -26,7 +26,7 @@ cont:
 		
     ; Back-and-Forth Trajectory (Frequency in Hz) ---
     iphs   random 0, 1                  ; Random start phase (0..1) at note init
-    kphase phasor kfreq, iphs           ; Starts at iphs and wraps 0..1 at kfreq Hz
+    kphase phasor kFreq, iphs           ; Starts at iphs and wraps 0..1 at kfreq Hz
     kpos   = 1 - abs(2 * kphase - 1)    ; Folds into 0 -> 1 -> 0 (Speaker 1 -> 8 -> 1)
   
     ; Calculate Equal-Power Gains for 8 Speakers ---

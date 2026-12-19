@@ -13,5 +13,6 @@
 #include "sspConditionalString.h"
 #include "sspConcatString.h"
 #include "sspFileString.h"
+#include "sspRandomString.h"
 #include "sspSelectString.h"
 #include "sspSimpleString.h"

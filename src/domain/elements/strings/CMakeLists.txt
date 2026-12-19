@@ -8,6 +8,8 @@ add_library(strings-lib
     sspConcatString.h
     sspFileString.cpp 
     sspFileString.h 
+    sspRandomString.cpp 
+    sspRandomString.h
     sspSelectString.cpp 
     sspSelectString.h
     sspSimpleString.h

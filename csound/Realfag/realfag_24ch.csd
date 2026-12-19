@@ -79,7 +79,7 @@ kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg
   endif
 
   ; Distribution café area. Parameters: Audio file path and movement speed (kArg2 ignored)
-    kk OSClisten gi_osc_handle, "/play/veggen", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
+    kk OSClisten gi_osc_handle, "/play/kafe", "iisf", kBusID, kChID, Sfile, kArg1, kArg2
   if (kk == 1 && kBusID < giBuses && < giChannels) then
 				String sprintfk "i \"Kafe\" 0 1 %d \"%s\" %f", kChID, Sfile, kArg1
      printks("%s\n", 1, String)

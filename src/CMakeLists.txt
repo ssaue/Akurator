@@ -132,6 +132,8 @@ PRIVATE
     domain/elements/strings/sspConcatString.h
     domain/elements/strings/sspFileString.cpp 
     domain/elements/strings/sspFileString.h 
+    domain/elements/strings/sspRandomString.cpp 
+    domain/elements/strings/sspRandomString.h
     domain/elements/strings/sspSelectString.cpp 
     domain/elements/strings/sspSelectString.h
     domain/elements/strings/sspSimpleString.h

@@ -24,8 +24,8 @@ class sspRandomString : public sspString
 	void serialize(Archive & ar, const unsigned int /*version*/) {
 		ar & BOOST_SERIALIZATION_BASE_OBJECT_NVP(sspString);
 		ar & BOOST_SERIALIZATION_NVP(strings_);
-		ar& BOOST_SERIALIZATION_NVP(weights_);
-		ar& BOOST_SERIALIZATION_NVP(const_weights_);
+		ar & BOOST_SERIALIZATION_NVP(weights_);
+		ar & BOOST_SERIALIZATION_NVP(const_weights_);
 	}
 
 public:

@@ -995,169 +995,283 @@ void Realfag::buildYellowLayer(sspDomainData* domain)
 
 void Realfag::buildRedLayer(sspDomainData* domain)
 {
-    //auto addr = std::make_shared<sspSimpleString>();
-    //addr->setString("/play/hall_kaskade");
-    //addr->setName(addr->getString());
-    //domain->getStrings().push_back(addr);
+    // Common for all Red layer players
 
-    //auto parent_str = std::make_shared<sspSimpleString>();
-    //parent_str->setString(file_root + "Syntetisk/");
-    //parent_str->setName(parent_str->getString());
-    //domain->getStrings().push_back(parent_str);
+    sspWeakVector<sspValue> args;
+    args.push_back(domain->getValues()[20]);
+    args.push_back(domain->getValues()[22]);
 
-    //auto norm_str = std::make_shared<sspSimpleString>();
-    //norm_str->setString("Lang normal");
-    //norm_str->setName(norm_str->getString());
-    //domain->getStrings().push_back(norm_str);
+    auto parent_str = std::make_shared<sspSimpleString>();
+    parent_str->setString(file_root + "Lyder/Red/");
+    parent_str->setName(parent_str->getString());
+    domain->getStrings().push_back(parent_str);
 
-    //auto mod_str = std::make_shared<sspSimpleString>();
-    //mod_str->setString("Lang modulert");
-    //mod_str->setName(mod_str->getString());
-    //domain->getStrings().push_back(mod_str);
+    // Drypping2
 
-    //sspWeakVector<sspString> folder_strings;
-    //folder_strings.push_back(mod_str);
+    auto file_str = std::make_shared<sspSimpleString>();
+    file_str->setString("Drypping2kl45.wav");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
 
-    //sspWeakVector<sspConditional> conds;
-    //conds.push_back(domain->getConditionals()[1]);
+    sspWeakVector<sspString> concat_strings;
+    concat_strings.push_back(parent_str);
+    concat_strings.push_back(file_str);
 
-    //auto cond_str = std::make_shared<sspConditionalString>();
-    //cond_str->setName("Kaskade norm/mod");
-    //cond_str->setConditionals(conds);
-    //cond_str->setStrings(folder_strings);
-    //cond_str->setDefaultString(norm_str);
-    //domain->getStrings().push_back(cond_str);
+    auto full_path = std::make_shared<sspConcatString>();
+    full_path->setName("Drypping2 path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
 
-    //sspWeakVector<sspString> concat_strings;
-    //concat_strings.push_back(parent_str);
-    //concat_strings.push_back(cond_str);
+    auto file = std::make_shared<sspFileString>();
+    file->setName("Drypping2 file");
+    file->setPath(full_path);
+    file->setAudioOnly(true);
+    file->setRecursiveSearch(false);
+    domain->getStrings().push_back(file);
 
-    //auto full_path = std::make_shared<sspConcatString>();
-    //full_path->setName("Kaskade folder");
-    //full_path->setStrings(concat_strings);
-    //domain->getStrings().push_back(full_path);
+    auto player = std::make_shared<sspOSCPlayer>();
+    player->setName("Drypping2");
+    player->setAddress(domain->getStrings()[25]);
+    player->setPath(file);
+    player->setArguments(args);
+    domain->getPlayers().push_back(player);
 
-    //auto file = std::make_shared<sspFileString>();
-    //file->setName("Kaskade path");
-    //file->setPath(full_path);
-    //file->setAudioOnly(true);
-    //file->setRecursiveSearch(false);
-    //domain->getStrings().push_back(file);
+    auto task = std::make_shared<sspPlayTask>();
+    task->setName("Drypping2");
+    task->setCondition(domain->getConditionals()[0]);
+    task->setVolumeFactor(domain->getValues()[1]);
+    task->setPlayer(player);
+    task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(task);
 
-    //// Speed factor based on "Hall_slam"
-    //auto map = std::make_shared<sspLinearMap>();
-    //map->setName("Hastighet hall");
-    //map->setInputRange(20, 0);
-    //map->setOutputRange(0.85, 1.15);
-    //map->setValue(domain->getValues()[4]);
-    //domain->getValues().push_back(map);
+    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(task);
+        msg.setTime(domain->getValues()[17]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
 
-    //sspWeakVector<sspValue> args;
-    //args.push_back(map);
+    auto msglist = std::make_shared<sspMessageList>();
+    msglist->add(std::move(msg_recv));
 
-    //auto kaskade = std::make_shared<sspOSCPlayer>();
-    //kaskade->setName("Hall kaskade");
-    //kaskade->setAddress(addr);
-    //kaskade->setPath(file);
-    //kaskade->setArguments(args);
-    //domain->getPlayers().push_back(kaskade);
+    auto cond_msg = std::make_shared<sspConditionalMsgList>();
+    cond_msg->add(domain->getConditionals()[0], msglist);
 
-    //// Random repeat at 10 to 20 seconds    
-    //auto val = std::make_shared<sspBasicValue>();
-    //val->setName("20");
-    //val->setValue(20);
-    //domain->getValues().push_back(val);
+    task->setMessageList(sspPlayTask::Messages::Enter, cond_msg);
 
-    //auto random = std::make_shared<sspRandomValue>();
-    //random->setName("10 to 20 seconds");
-    //random->setLow(domain->getValues()[19]);
-    //random->setHigh(val);
-    //domain->getValues().push_back(random);
+    // Oererens
 
-    //// Double count if not "Start spyling"
-    //auto val2 = std::make_shared<sspBasicValue>();
-    //val2->setName("2");
-    //val2->setValue(2);
-    //domain->getValues().push_back(val2);
+    file_str.reset(new sspSimpleString);
+    file_str->setString("Oererens30.wav");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
 
-    //auto val4 = std::make_shared<sspBasicValue>();
-    //val4->setName("4");
-    //val4->setValue(4);
-    //domain->getValues().push_back(val4);
+    concat_strings[1] = file_str;
 
-    //sspWeakVector<sspValue> cond_values;
-    //cond_values.push_back(val2);
+    full_path.reset(new sspConcatString);
+    full_path->setName("Oererens30 path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
 
-    //sspWeakVector<sspConditional> val_conds;
-    //val_conds.push_back(domain->getConditionals()[3]);
+    file.reset(new sspFileString);
+    file->setName("Oererens30 file");
+    file->setPath(full_path);
+    file->setAudioOnly(true);
+    file->setRecursiveSearch(false);
+    domain->getStrings().push_back(file);
 
-    //auto cond_val = std::make_shared<sspConditionalValue>();
-    //cond_val->setName("Start spyling ? 2 : 4");
-    //cond_val->setConditionals(val_conds);
-    //cond_val->setValues(cond_values);
-    //cond_val->setDefaultValue(val4);
-    //domain->getValues().push_back(cond_val);
+    player.reset(new sspOSCPlayer);
+    player->setName("Oererens30");
+    player->setAddress(domain->getStrings()[25]);
+    player->setPath(file);
+    player->setArguments(args);
+    domain->getPlayers().push_back(player);
 
-    //auto dist = std::make_shared<sspDistributionPlayer>();
-    //dist->setName("Hall kaskade distro");
-    //dist->setPlayer(kaskade);
-    //dist->setLoopMode(sspDistributionPlayer::LoopMode::Count);
-    //dist->setStartTime(random);
-    //dist->setCondition(domain->getConditionals()[0]);
-    //dist->setDuration(cond_val);
-    //domain->getPlayers().push_back(dist);
+    task.reset(new sspPlayTask);
+    task->setName("Oererens30");
+    task->setCondition(domain->getConditionals()[0]);
+    task->setVolumeFactor(domain->getValues()[1]);
+    task->setPlayer(player);
+    task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(task);
 
-    //// Task
-    //auto task = std::make_shared<sspPlayTask>();
-    //task->setName("Hall kaskade");
-    //task->setCondition(domain->getConditionals()[0]);
-    //task->setVolumeFactor(domain->getValues()[1]);
-    //task->setPlayer(dist);
-    //task->setPriority(sspPlayTask::Priority::Wait);
-    //domain->getPlaytasks().push_back(task);
+    msg_recv.reset(new sspMessageWithReceiver);
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(task);
+        msg.setTime(domain->getValues()[17]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
 
-    //auto msg_recv = std::make_unique<sspMessageWithReceiver>();
-    //sspMessage& msg = msg_recv->getMessage();
-    //msg.setTask(domain->getPlaytasks()[0]);
-    //msg.setTime(val);
-    //msg.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[1]);
+    msglist.reset(new sspMessageList);
+    msglist->add(std::move(msg_recv));
 
-    //auto msglist = std::make_shared<sspMessageList>();
-    //msglist->add(std::move(msg_recv));
+    cond_msg.reset(new sspConditionalMsgList);
+    cond_msg->add(domain->getConditionals()[0], msglist);
 
-    //auto cond_msg = std::make_shared<sspConditionalMsgList>();
-    //cond_msg->add(domain->getConditionals()[0], msglist);
+    task->setMessageList(sspPlayTask::Messages::Enter, cond_msg);
 
-    //task->setMessageList(sspPlayTask::Messages::Exit, cond_msg);
+    // Sildring2
 
-    //// Add msg list for draape, now that the hall kaskade task is defined
-    //// Random repeat at 1 to 5 seconds    
-    //val.reset(new sspBasicValue());
-    //val->setName("5");
-    //val->setValue(5);
-    //domain->getValues().push_back(val);
+    file_str.reset(new sspSimpleString);
+    file_str->setString("Sildring2kl15.wav");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
 
-    //random.reset(new sspRandomValue());
-    //random->setName("1 to 5 seconds");
-    //random->setLow(domain->getValues()[1]);
-    //random->setHigh(val);
-    //domain->getValues().push_back(random);
+    concat_strings[1] = file_str;
 
-    //msg_recv.reset(new sspMessageWithReceiver());
-    //sspMessage& msg2 = msg_recv->getMessage();
-    //msg2.setTask(task);
-    //msg2.setTime(random);
-    //msg2.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[2]);
+    full_path.reset(new sspConcatString);
+    full_path->setName("Sildring2kl15 path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
 
-    //msglist.reset(new sspMessageList());
-    //msglist->add(std::move(msg_recv));
+    file.reset(new sspFileString);
+    file->setName("Sildring2kl15 file");
+    file->setPath(full_path);
+    file->setAudioOnly(true);
+    file->setRecursiveSearch(false);
+    domain->getStrings().push_back(file);
 
-    //cond_msg.reset(new sspConditionalMsgList());
-    //cond_msg->add(domain->getConditionals()[0], msglist);
+    player.reset(new sspOSCPlayer);
+    player->setName("Sildring2kl15");
+    player->setAddress(domain->getStrings()[25]);
+    player->setPath(file);
+    player->setArguments(args);
+    domain->getPlayers().push_back(player);
 
-    //domain->getPlaytasks()[0]->setMessageList(sspPlayTask::Messages::Exit, cond_msg);
+    task.reset(new sspPlayTask);
+    task->setName("Sildring2kl15");
+    task->setCondition(domain->getConditionals()[0]);
+    task->setVolumeFactor(domain->getValues()[1]);
+    task->setPlayer(player);
+    task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(task);
+
+    msg_recv.reset(new sspMessageWithReceiver);
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(task);
+        msg.setTime(domain->getValues()[17]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+
+    msglist.reset(new sspMessageList);
+    msglist->add(std::move(msg_recv));
+
+    cond_msg.reset(new sspConditionalMsgList);
+    cond_msg->add(domain->getConditionals()[0], msglist);
+
+    task->setMessageList(sspPlayTask::Messages::Enter, cond_msg);
+
+    // Smaafugl
+
+    file_str.reset(new sspSimpleString);
+    file_str->setString("Smaafugl.wav");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString);
+    full_path->setName("Smaafugl path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    file.reset(new sspFileString);
+    file->setName("Smaafugl file");
+    file->setPath(full_path);
+    file->setAudioOnly(true);
+    file->setRecursiveSearch(false);
+    domain->getStrings().push_back(file);
+
+    player.reset(new sspOSCPlayer);
+    player->setName("Smaafugl");
+    player->setAddress(domain->getStrings()[25]);
+    player->setPath(file);
+    player->setArguments(args);
+    domain->getPlayers().push_back(player);
+
+    task.reset(new sspPlayTask);
+    task->setName("Smaafugl");
+    task->setCondition(domain->getConditionals()[0]);
+    task->setVolumeFactor(domain->getValues()[1]);
+    task->setPlayer(player);
+    task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(task);
+
+    msg_recv.reset(new sspMessageWithReceiver);
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(task);
+        msg.setTime(domain->getValues()[17]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+
+    msglist.reset(new sspMessageList);
+    msglist->add(std::move(msg_recv));
+
+    cond_msg.reset(new sspConditionalMsgList);
+    cond_msg->add(domain->getConditionals()[0], msglist);
+
+    task->setMessageList(sspPlayTask::Messages::Enter, cond_msg);
+
+    // Solstraale
+
+    file_str.reset(new sspSimpleString);
+    file_str->setString("Solstraale.wav");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString);
+    full_path->setName("Solstraale path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    file.reset(new sspFileString);
+    file->setName("Solstraale file");
+    file->setPath(full_path);
+    file->setAudioOnly(true);
+    file->setRecursiveSearch(false);
+    domain->getStrings().push_back(file);
+
+    player.reset(new sspOSCPlayer);
+    player->setName("Solstraale");
+    player->setAddress(domain->getStrings()[25]);
+    player->setPath(file);
+    player->setArguments(args);
+    domain->getPlayers().push_back(player);
+
+    task.reset(new sspPlayTask);
+    task->setName("Solstraale");
+    task->setCondition(domain->getConditionals()[0]);
+    task->setVolumeFactor(domain->getValues()[1]);
+    task->setPlayer(player);
+    task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(task);
+
+    msg_recv.reset(new sspMessageWithReceiver);
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(task);
+        msg.setTime(domain->getValues()[17]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+
+    msglist.reset(new sspMessageList);
+    msglist->add(std::move(msg_recv));
+
+    cond_msg.reset(new sspConditionalMsgList);
+    cond_msg->add(domain->getConditionals()[0], msglist);
+
+    task->setMessageList(sspPlayTask::Messages::Enter, cond_msg);
 }
 
 void Realfag::buildNeonLayer(sspDomainData* domain)
@@ -1198,14 +1312,14 @@ void Realfag::buildNeonLayer(sspDomainData* domain)
 
     // Blue layer
 
-    sspWeakVector<sspPlayer> players;
+    sspWeakVector<sspPlayer> blue_players;
     for (int i = 0; i < 6; ++i) {
-        players.push_back(domain->getPlayers()[i]);
+        blue_players.push_back(domain->getPlayers()[i]);
     }
 
     auto is_playing = std::make_shared<sspIsPlaying>();
     is_playing->setName("Blue is playing");
-    is_playing->setPlayers(players);
+    is_playing->setPlayers(blue_players);
     domain->getConditionals().push_back(is_playing);
 
     auto is_not_playing = std::make_shared<sspNot>();
@@ -1232,13 +1346,13 @@ void Realfag::buildNeonLayer(sspDomainData* domain)
     evt_player->setFilepath(full_path);
     domain->getPlayers().push_back(evt_player);
 
-    task.reset(new sspPlayTask());
-    task->setName("Blue-on");
-    task->setCondition(domain->getConditionals()[0]);
-    task->setVolumeFactor(domain->getValues()[1]);
-    task->setPlayer(evt_player);
-    task->setPriority(sspPlayTask::Priority::Cancel);
-    domain->getPlaytasks().push_back(task);
+    auto on_task = std::make_shared<sspPlayTask>();
+    on_task->setName("Blue-on");
+    on_task->setCondition(domain->getConditionals()[0]);
+    on_task->setVolumeFactor(domain->getValues()[1]);
+    on_task->setPlayer(evt_player);
+    on_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(on_task);
 
     // Blue off
 
@@ -1259,226 +1373,270 @@ void Realfag::buildNeonLayer(sspDomainData* domain)
     evt_player->setFilepath(full_path);
     domain->getPlayers().push_back(evt_player);
 
-    task.reset(new sspPlayTask());
-    task->setName("Blue-off");
-    task->setCondition(domain->getConditionals()[3]);
-    task->setVolumeFactor(domain->getValues()[1]);
-    task->setPlayer(evt_player);
-    task->setPriority(sspPlayTask::Priority::Cancel);
-    domain->getPlaytasks().push_back(task);
+    auto off_task = std::make_shared<sspPlayTask>();
+    off_task->setName("Blue-off");
+    off_task->setCondition(domain->getConditionals()[4]);
+    off_task->setVolumeFactor(domain->getValues()[1]);
+    off_task->setPlayer(evt_player);
+    off_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(off_task);
+
+    // Add neon tasks to Blue play task events
+
+    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(on_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    auto msglist = std::make_shared<sspMessageList>();
+    msglist->add(std::move(msg_recv));
+
+    auto on_msg = std::make_shared<sspConditionalMsgList>();
+    on_msg->add(domain->getConditionals()[0], msglist);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(off_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    msglist.reset(new sspMessageList());
+    msglist->add(std::move(msg_recv));
+
+    auto off_msg = std::make_shared<sspConditionalMsgList>();
+    off_msg->add(domain->getConditionals()[4], msglist);
+
+    for (int i = 0; i < 6; ++i) {
+        auto& blue_task = domain->getPlaytasks()[i];
+        blue_task->setMessageList(sspPlayTask::Messages::Start, on_msg);
+        blue_task->setMessageList(sspPlayTask::Messages::End, off_msg);
+    }
+
+    // Yellow layer
+
+    sspWeakVector<sspPlayer> yellow_players;
+    for (int i = 6; i < 10; ++i) {
+        yellow_players.push_back(domain->getPlayers()[i]);
+    }
+
+    is_playing.reset(new sspIsPlaying());
+    is_playing->setName("Yellow is playing");
+    is_playing->setPlayers(yellow_players);
+    domain->getConditionals().push_back(is_playing);
+
+    is_not_playing.reset(new sspNot());
+    is_not_playing->setName("Yellow is not playing");
+    is_not_playing->setOperand(is_playing);
+    domain->getConditionals().push_back(is_not_playing);
+
+    // Yellow on
+
+    file_str.reset(new sspSimpleString());
+    file_str->setString("yellowOn.evt");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString());
+    full_path->setName("Yellow-on path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    evt_player.reset(new sspMidiEventPlayer());
+    evt_player->setName("Yellow-on");
+    evt_player->setFilepath(full_path);
+    domain->getPlayers().push_back(evt_player);
+
+    on_task.reset(new sspPlayTask());
+    on_task->setName("Yellow-on");
+    on_task->setCondition(domain->getConditionals()[0]);
+    on_task->setVolumeFactor(domain->getValues()[1]);
+    on_task->setPlayer(evt_player);
+    on_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(on_task);
+
+    // Yellow off
+
+    file_str.reset(new sspSimpleString());
+    file_str->setString("yellowOff.evt");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString());
+    full_path->setName("Yellow-off path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    evt_player.reset(new sspMidiEventPlayer());
+    evt_player->setName("Yellow-off");
+    evt_player->setFilepath(full_path);
+    domain->getPlayers().push_back(evt_player);
+
+    off_task.reset(new sspPlayTask());
+    off_task->setName("Yellow-off");
+    off_task->setCondition(domain->getConditionals()[6]);
+    off_task->setVolumeFactor(domain->getValues()[1]);
+    off_task->setPlayer(evt_player);
+    off_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(off_task);
+
+    // Add neon tasks to Yellow play task events
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(on_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    msglist.reset(new sspMessageList());
+    msglist->add(std::move(msg_recv));
+
+    on_msg.reset(new sspConditionalMsgList());
+    on_msg->add(domain->getConditionals()[0], msglist);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(off_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    msglist.reset(new sspMessageList());
+    msglist->add(std::move(msg_recv));
+
+    off_msg.reset(new sspConditionalMsgList());
+    off_msg->add(domain->getConditionals()[6], msglist);
+
+    for (int i = 6; i < 10; ++i) {
+        auto& yellow_task = domain->getPlaytasks()[i];
+        yellow_task->setMessageList(sspPlayTask::Messages::Start, on_msg);
+        yellow_task->setMessageList(sspPlayTask::Messages::End, off_msg);
+    }
+
+    // Red layer
+
+    sspWeakVector<sspPlayer> red_players;
+    for (int i = 10; i < 15; ++i) {
+        red_players.push_back(domain->getPlayers()[i]);
+    }
+
+    is_playing.reset(new sspIsPlaying());
+    is_playing->setName("Red is playing");
+    is_playing->setPlayers(red_players);
+    domain->getConditionals().push_back(is_playing);
+
+    is_not_playing.reset(new sspNot());
+    is_not_playing->setName("Red is not playing");
+    is_not_playing->setOperand(is_playing);
+    domain->getConditionals().push_back(is_not_playing);
+
+    // Red on
+
+    file_str.reset(new sspSimpleString());
+    file_str->setString("redOn.evt");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString());
+    full_path->setName("Red-on path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    evt_player.reset(new sspMidiEventPlayer());
+    evt_player->setName("Red-on");
+    evt_player->setFilepath(full_path);
+    domain->getPlayers().push_back(evt_player);
+
+    on_task.reset(new sspPlayTask());
+    on_task->setName("Red-on");
+    on_task->setCondition(domain->getConditionals()[0]);
+    on_task->setVolumeFactor(domain->getValues()[1]);
+    on_task->setPlayer(evt_player);
+    on_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(on_task);
+
+    // Red off
+
+    file_str.reset(new sspSimpleString());
+    file_str->setString("redOff.evt");
+    file_str->setName(file_str->getString());
+    domain->getStrings().push_back(file_str);
+
+    concat_strings[1] = file_str;
+
+    full_path.reset(new sspConcatString());
+    full_path->setName("Red-off path");
+    full_path->setStrings(concat_strings);
+    domain->getStrings().push_back(full_path);
+
+    evt_player.reset(new sspMidiEventPlayer());
+    evt_player->setName("Red-off");
+    evt_player->setFilepath(full_path);
+    domain->getPlayers().push_back(evt_player);
+
+    off_task.reset(new sspPlayTask());
+    off_task->setName("Red-off");
+    off_task->setCondition(domain->getConditionals()[8]);
+    off_task->setVolumeFactor(domain->getValues()[1]);
+    off_task->setPlayer(evt_player);
+    off_task->setPriority(sspPlayTask::Priority::Cancel);
+    domain->getPlaytasks().push_back(off_task);
+
+    // Add neon tasks to Red play task events
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(on_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    msglist.reset(new sspMessageList());
+    msglist->add(std::move(msg_recv));
+
+    on_msg.reset(new sspConditionalMsgList());
+    on_msg->add(domain->getConditionals()[0], msglist);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(off_task);
+        msg.setTime(domain->getValues()[0]);
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[1]);
+
+    msglist.reset(new sspMessageList());
+    msglist->add(std::move(msg_recv));
+
+    off_msg.reset(new sspConditionalMsgList());
+    off_msg->add(domain->getConditionals()[8], msglist);
+
+    for (int i = 6; i < 10; ++i) {
+        auto& yellow_task = domain->getPlaytasks()[i];
+        yellow_task->setMessageList(sspPlayTask::Messages::Start, on_msg);
+        yellow_task->setMessageList(sspPlayTask::Messages::End, off_msg);
+    }
 }
-
-
-
-//
-//void Realfag::buildHallKonkret(sspDomainData* domain)
-//{
-//    auto addr = std::make_shared<sspSimpleString>();
-//    addr->setString("/play/hall4_konkret");
-//    addr->setName(addr->getString());
-//    domain->getStrings().push_back(addr);
-//
-//    auto parent_str = std::make_shared<sspSimpleString>();
-//    parent_str->setString(file_root);
-//    parent_str->setName(parent_str->getString());
-//    domain->getStrings().push_back(parent_str);
-//
-//    auto norm_str = std::make_shared<sspSimpleString>();
-//    norm_str->setString("Konkret/Kort/");
-//    norm_str->setName(norm_str->getString());
-//    domain->getStrings().push_back(norm_str);
-//
-//    auto mod_str = std::make_shared<sspSimpleString>();
-//    mod_str->setString("Syntetisk/Kort");
-//    mod_str->setName(mod_str->getString());
-//    domain->getStrings().push_back(mod_str);
-//
-//    sspWeakVector<sspString> folder_strings;
-//    folder_strings.push_back(mod_str);
-//
-//    sspWeakVector<sspConditional> conds;
-//    conds.push_back(domain->getConditionals()[4]);
-//
-//    auto cond_str = std::make_shared<sspConditionalString>();
-//    cond_str->setName("Konkret konkret/syntetisk");
-//    cond_str->setConditionals(conds);
-//    cond_str->setStrings(folder_strings);
-//    cond_str->setDefaultString(norm_str);
-//    domain->getStrings().push_back(cond_str);
-//
-//    sspWeakVector<sspString> concat_strings;
-//    concat_strings.push_back(parent_str);
-//    concat_strings.push_back(cond_str);
-//
-//    auto full_path = std::make_shared<sspConcatString>();
-//    full_path->setName("Kort konkret folder");
-//    full_path->setStrings(concat_strings);
-//    domain->getStrings().push_back(full_path);
-//
-//    auto file = std::make_shared<sspFileString>();
-//    file->setName("Kort konkret path");
-//    file->setPath(full_path);
-//    file->setAudioOnly(true);
-//    file->setRecursiveSearch(false);
-//    domain->getStrings().push_back(file);
-//
-//    auto hall4 = std::make_shared<sspOSCPlayer>();
-//    hall4->setName("Hall 4 konkret");
-//    hall4->setAddress(addr);
-//    hall4->setPath(file);
-//    domain->getPlayers().push_back(hall4);
-//
-//    // Hall konkret 1 - 3
-//    addr.reset(new sspSimpleString());
-//    addr->setString("/play/hallene_konkret");
-//    addr->setName(addr->getString());
-//    domain->getStrings().push_back(addr);
-//
-//    auto path_str = std::make_shared<sspSimpleString>();
-//    path_str->setString(file_root + "Konkret/Lang");
-//    path_str->setName(path_str->getString());
-//    domain->getStrings().push_back(path_str);
-//
-//    file.reset(new sspFileString());
-//    file->setName("Hallene konkret path");
-//    file->setPath(path_str);
-//    file->setAudioOnly(true);
-//    file->setRecursiveSearch(false);
-//    domain->getStrings().push_back(file);
-//
-//    auto hallene = std::make_shared<sspOSCPlayer>();
-//    hallene->setName("Hallene konkret");
-//    hallene->setAddress(addr);
-//    hallene->setPath(file);
-//    domain->getPlayers().push_back(hallene);
-//
-//    sspWeakVector<sspValue> zeros;
-//    zeros.push_back(domain->getValues()[0]);
-//    zeros.push_back(domain->getValues()[0]);
-//
-//    sspWeakVector<sspPlayer> players;
-//    players.push_back(hall4);
-//    players.push_back(hallene);
-//
-//    auto random_player = std::make_shared<sspRandomPlayer>();
-//    random_player->setName("Hall konkret");
-//    random_player->setConstantWeights({ 1,2 });
-//    random_player->setWeights(zeros);
-//    random_player->setPlayers(players);
-//    domain->getPlayers().push_back(random_player);
-//
-//    // Task
-//    auto task = std::make_shared<sspPlayTask>();
-//    task->setName("Hall konkret");
-//    task->setCondition(domain->getConditionals()[0]);
-//    task->setVolumeFactor(domain->getValues()[1]);
-//    task->setPlayer(random_player);
-//    task->setPriority(sspPlayTask::Priority::Wait);
-//    domain->getPlaytasks().push_back(task);
-//
-//    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
-//    sspMessage& msg = msg_recv->getMessage();
-//    msg.setTask(task);
-//    msg.setTime(domain->getValues()[23]);
-//    msg.setType(sspMessage::Type::Load);
-//    msg_recv->setReceiver(domain->getTimelines()[3]);
-//
-//    auto msglist = std::make_shared<sspMessageList>();
-//    msglist->add(std::move(msg_recv));
-//
-//    auto cond_msg = std::make_shared<sspConditionalMsgList>();
-//    cond_msg->add(domain->getConditionals()[0], msglist);
-//
-//    task->setMessageList(sspPlayTask::Messages::Exit, cond_msg);
-//}
-//
-//void Realfag::buildTunnelKaskade(sspDomainData* domain)
-//{
-//    auto addr = std::make_shared<sspSimpleString>();
-//    addr->setString("/play/tunnel_kaskade");
-//    addr->setName(addr->getString());
-//    domain->getStrings().push_back(addr);
-//
-//    // Speed factor based on "Hall_slam"
-//    auto map = std::make_shared<sspLinearMap>();
-//    map->setName("Hastighet tunnel");
-//    map->setInputRange(20, 0);
-//    map->setOutputRange(0.85, 1.15);
-//    map->setValue(domain->getValues()[3]);
-//    domain->getValues().push_back(map);
-//
-//    sspWeakVector<sspValue> args;
-//    args.push_back(map);
-//
-//    auto kaskade = std::make_shared<sspOSCPlayer>();
-//    kaskade->setName("Tunnel kaskade");
-//    kaskade->setAddress(addr);
-//    kaskade->setPath(domain->getStrings()[18]);
-//    kaskade->setArguments(args);
-//    domain->getPlayers().push_back(kaskade);
-//
-//    // Task
-//    auto task = std::make_shared<sspPlayTask>();
-//    task->setName("Tunnel kaskade");
-//    task->setCondition(domain->getConditionals()[0]);
-//    task->setVolumeFactor(domain->getValues()[1]);
-//    task->setPlayer(kaskade);
-//    task->setPriority(sspPlayTask::Priority::Wait);
-//    domain->getPlaytasks().push_back(task);
-//
-//    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
-//    sspMessage& msg = msg_recv->getMessage();
-//    msg.setTask(task);
-//    msg.setTime(domain->getValues()[26]);
-//    msg.setType(sspMessage::Type::Load);
-//    msg_recv->setReceiver(domain->getTimelines()[4]);
-//
-//    auto msglist = std::make_shared<sspMessageList>();
-//    msglist->add(std::move(msg_recv));
-//
-//    auto cond_msg = std::make_shared<sspConditionalMsgList>();
-//    cond_msg->add(domain->getConditionals()[0], msglist);
-//
-//    task->setMessageList(sspPlayTask::Messages::Exit, cond_msg);
-//}
-//
-//void Realfag::buildTunnelKonkret(sspDomainData* domain)
-//{
-//    auto addr = std::make_shared<sspSimpleString>();
-//    addr->setString("/play/tunnel_konkret");
-//    addr->setName(addr->getString());
-//    domain->getStrings().push_back(addr);
-//
-//    auto tunnel = std::make_shared<sspOSCPlayer>();
-//    tunnel->setName("Tunnel konkret");
-//    tunnel->setAddress(addr);
-//    tunnel->setPath(domain->getStrings()[25]);
-//    domain->getPlayers().push_back(tunnel);
-//
-//    // Task
-//    auto task = std::make_shared<sspPlayTask>();
-//    task->setName("Tunnel konkret");
-//    task->setCondition(domain->getConditionals()[0]);
-//    task->setVolumeFactor(domain->getValues()[1]);
-//    task->setPlayer(tunnel);
-//    task->setPriority(sspPlayTask::Priority::Wait);
-//    domain->getPlaytasks().push_back(task);
-//
-//    auto msg_recv = std::make_unique<sspMessageWithReceiver>();
-//    sspMessage& msg = msg_recv->getMessage();
-//    msg.setTask(task);
-//    msg.setTime(domain->getValues()[20]);
-//    msg.setType(sspMessage::Type::Load);
-//    msg_recv->setReceiver(domain->getTimelines()[5]);
-//
-//    auto msglist = std::make_shared<sspMessageList>();
-//    msglist->add(std::move(msg_recv));
-//
-//    auto cond_msg = std::make_shared<sspConditionalMsgList>();
-//    cond_msg->add(domain->getConditionals()[0], msglist);
-//
-//    task->setMessageList(sspPlayTask::Messages::Exit, cond_msg);
-//}
 
 void Realfag::buildStartList(sspDomainData* domain)
 {
@@ -1489,7 +1647,7 @@ void Realfag::buildStartList(sspDomainData* domain)
     auto msg_recv = std::make_unique<sspMessageWithReceiver>();
     {
         sspMessage& msg = msg_recv->getMessage();
-        msg.setTask(domain->getPlaytasks()[6]);
+        msg.setTask(domain->getPlaytasks()[15]);
         msg.setTime(domain->getValues()[0]);   // Start immediately
         msg.setType(sspMessage::Type::Load);
     }
@@ -1578,70 +1736,161 @@ void Realfag::buildStartList(sspDomainData* domain)
 
     // TODO: Bellnoise is not given a start time
 
-    //// Kepler 1
-    //msg_recv.reset(new sspMessageWithReceiver);
-    //sspMessage& msg2 = msg_recv->getMessage();
-    //msg2.setTask(domain->getPlaytasks()[1]);
-    //msg2.setTime(domain->getValues()[1]);
-    //msg2.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[1]);
-    //msglist->add(std::move(msg_recv));
+    // Hardkort05
 
-    //// Kepler 2
-    //msg_recv.reset(new sspMessageWithReceiver);
-    //sspMessage& msg3 = msg_recv->getMessage();
-    //msg3.setTask(domain->getPlaytasks()[2]);
-    //msg3.setTime(domain->getValues()[24]);
-    //msg3.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[1]);
-    //msglist->add(std::move(msg_recv));
+    start_val.reset(new sspBasicValue());
+    start_val->setName("518");
+    start_val->setValue(518);
+    domain->getValues().push_back(start_val);
 
-    //// Hall konkret
-    //randval.reset(new sspRandomValue());
-    //randval->setName("10 to 20 seconds");
-    //randval->setLow(domain->getValues()[19]);
-    //randval->setHigh(domain->getValues()[22]);
-    //domain->getValues().push_back(randval);
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[6]);
+        msg.setTime(start_val);   // Start after 518 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[3]);
+    msglist->add(std::move(msg_recv));
 
-    //msg_recv.reset(new sspMessageWithReceiver);
-    //sspMessage& msg4 = msg_recv->getMessage();
-    //msg4.setTask(domain->getPlaytasks()[4]);
-    //msg4.setTime(randval);
-    //msg4.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[3]);
-    //msglist->add(std::move(msg_recv));
+    // Jegerpling15
 
-    //// Tunnel kaskade
-    //auto val1 = std::make_shared<sspBasicValue>();
-    //val1->setName("30");
-    //val1->setValue(30);
-    //domain->getValues().push_back(val1);
+    start_val.reset(new sspBasicValue());
+    start_val->setName("690");
+    start_val->setValue(690);
+    domain->getValues().push_back(start_val);
 
-    //randval.reset(new sspRandomValue());
-    //randval->setName("10 to 30 seconds");
-    //randval->setLow(domain->getValues()[19]);
-    //randval->setHigh(val1);
-    //domain->getValues().push_back(randval);
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[7]);
+        msg.setTime(start_val);   // Start after 690 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[3]);
+    msglist->add(std::move(msg_recv));
 
-    //msg_recv.reset(new sspMessageWithReceiver);
-    //sspMessage& msg5 = msg_recv->getMessage();
-    //msg5.setTask(domain->getPlaytasks()[5]);
-    //msg5.setTime(randval);
-    //msg5.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[4]);
-    //msglist->add(std::move(msg_recv));
+    // Sintkort
 
-    //// Tunnel konkret
-    //msg_recv.reset(new sspMessageWithReceiver);
-    //sspMessage& msg6 = msg_recv->getMessage();
-    //msg6.setTask(domain->getPlaytasks()[6]);
-    //msg6.setTime(randval);
-    //msg6.setType(sspMessage::Type::Load);
-    //msg_recv->setReceiver(domain->getTimelines()[5]);
-    //msglist->add(std::move(msg_recv));
+    start_val.reset(new sspBasicValue());
+    start_val->setName("835");
+    start_val->setValue(835);
+    domain->getValues().push_back(start_val);
 
-    //auto startlist = domain->getStartList();
-    //startlist->add(domain->getConditionals()[0], msglist);
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[8]);
+        msg.setTime(start_val);   // Start after 835 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[3]);
+    msglist->add(std::move(msg_recv));
+
+    // Smalband2
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("351");
+    start_val->setValue(351);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[9]);
+        msg.setTime(start_val);   // Start after 351 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[3]);
+    msglist->add(std::move(msg_recv));
+
+    // Drypping2
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("142");
+    start_val->setValue(142);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[10]);
+        msg.setTime(start_val);   // Start after 142 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+    msglist->add(std::move(msg_recv));
+
+    // Oererens30
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("429");
+    start_val->setValue(429);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[11]);
+        msg.setTime(start_val);   // Start after 429 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+    msglist->add(std::move(msg_recv));
+
+    // Sildring2
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("542");
+    start_val->setValue(542);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[12]);
+        msg.setTime(start_val);   // Start after 542 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+    msglist->add(std::move(msg_recv));
+
+    // Smaafugl
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("774");
+    start_val->setValue(774);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[13]);
+        msg.setTime(start_val);   // Start after 774 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+    msglist->add(std::move(msg_recv));
+
+    // Solstraale
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("313");
+    start_val->setValue(313);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[14]);
+        msg.setTime(start_val);   // Start after 313 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[4]);
+    msglist->add(std::move(msg_recv));
+
+    auto startlist = domain->getStartList();
+    startlist->add(domain->getConditionals()[0], msglist);
 }
 
 void Realfag::buildTriggerList(sspDomainData* domain)
@@ -1658,7 +1907,7 @@ void Realfag::buildTriggerList(sspDomainData* domain)
 
     auto trigger_mute = std::make_shared<sspTrigger>();
     trigger_mute->setName("Trigger mute");
-    trigger_unmute->setConditional(domain->getConditionals()[2]);
+    trigger_mute->setConditional(domain->getConditionals()[2]);
     trigger_mute->setChange(sspTrigger::Trigger::False);
     domain->getConditionals().push_back(trigger_mute);
 

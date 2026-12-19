@@ -17,5 +17,6 @@
 BOOST_CLASS_EXPORT(sspConditionalString);
 BOOST_CLASS_EXPORT(sspConcatString);
 BOOST_CLASS_EXPORT(sspFileString);
+BOOST_CLASS_EXPORT(sspRandomString);
 BOOST_CLASS_EXPORT(sspSelectString);
 BOOST_CLASS_EXPORT(sspSimpleString);

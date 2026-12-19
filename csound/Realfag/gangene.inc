@@ -15,7 +15,7 @@ cont1:
 		krel release
 		if (krel < 1) kgoto cont2
 			 ktrig init 1
-			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
+			 OSCsend	 ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
 cont2:

@@ -4,11 +4,11 @@ instr Rommene
 		iFilLen filelen p6
 		p3	= iFilLen
 
-		iRoom = p7
+		iRoom = p8
     iRoomNum = (iRoom == 1) ? iRoom : 2
 		
 		iCircleDuration = 20
-		kFreq init p8 / iCircleDuration
+		kFreq init p7 / iCircleDuration
 				
 		if (gkChStop[iChID] < 1) kgoto cont1
 				turnoff
@@ -18,7 +18,7 @@ cont1:
 		krel release
 		if (krel < 1) kgoto cont2
 			 ktrig init 1
-			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
+			 OSCsend	 ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
 cont2:

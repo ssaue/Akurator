@@ -10,6 +10,7 @@
 
 #include "sspOSCPlayer.h"
 #include "access/sspLogging.h"
+#include "access/sspDebug.h"
 
 sspOSCPlayer::sspOSCPlayer()
 	: sspPlayer(), address_(), path_(), arguments_()
@@ -23,6 +24,7 @@ bool sspOSCPlayer::start(std::weak_ptr<sspSendChannel> channel, std::weak_ptr<ss
 		return false;
 
 	std::string addr = addr_ptr->getString();
+	DBOUT("Send " << addr.c_str() << "\n")
 
 	std::vector<sspSendChannel::ArgumentType> arguments;
 	auto path_ptr = path_.lock();
@@ -46,6 +48,8 @@ bool sspOSCPlayer::start(std::weak_ptr<sspSendChannel> channel, std::weak_ptr<ss
 
 void sspOSCPlayer::stop()
 {
+	DBOUT("Received stop message\n")
+		
 	if (auto channel = getSendChannel().lock()) {
 		channel->clearResponder();
 		channel->stop();
@@ -55,8 +59,11 @@ void sspOSCPlayer::stop()
 
 bool sspOSCPlayer::update()
 {
+	DBOUT("Received update message")
+
 	if (auto channel = getSendChannel().lock()) {
 		channel->clearResponder();
+		DBOUT(" - cleared responder\n")
 	}
 	return false;
 }

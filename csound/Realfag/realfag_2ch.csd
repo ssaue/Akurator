@@ -126,12 +126,16 @@ next:
   ; Volume adjustments on buses (correponds to audio streams)
   kk OSClisten gi_osc_handle, "/bus/fadein", "iif", kBusID, kChID, kArg1
   if (kk == 1 && kBusID < giBuses) then
+		String sprintfk "i Fade in bus %d, duration %f", kBusID, kArg1
+    printks("%s\n", 1, String)
     event "i", 40, 0, kArg1, kBusID, 1.0
     kgoto next
   endif
 
   kk OSClisten gi_osc_handle, "/bus/fadeout", "iif", kBusID, kChID, kArg1
   if (kk == 1 && kBusID < giBuses) then
+		String sprintfk "i Fade out bus %d, duration %f", kBusID, kArg1
+    printks("%s\n", 1, String)
     event "i", 40, 0, kArg1, kBusID, 0.0
     kgoto next
   endif

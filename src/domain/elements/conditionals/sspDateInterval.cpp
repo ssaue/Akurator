@@ -11,6 +11,9 @@
 #include "sspDateInterval.h"
 #include "access/sspLogging.h"
 
+#undef min
+#undef max
+
 using namespace boost::gregorian;
 
 sspDateInterval::sspDateInterval()

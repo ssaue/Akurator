@@ -4,7 +4,7 @@ instr Kafe
 		iFilLen filelen p6
 		p3	= iFilLen
 	
-		iCircleDuration = 20
+		iCircleDuration = 5
 		kFreq init p7 / iCircleDuration
 				
 		if (gkChStop[iChID] < 1) kgoto cont1
@@ -15,7 +15,7 @@ cont1:
 		krel release
 		if (krel < 1) kgoto cont2
 			 ktrig init 1
-			 OSCsend	ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
+			 OSCsend	 ktrig, "127.0.0.1", giOSCsend, "/finished", "i", iChID
 			 ktrig = 0
 
 cont2:
@@ -33,6 +33,6 @@ cont2:
 
     chnmix aRL, "rom3_1"
     chnmix aC, "rom3_2"
-    chnmix aRR, "rom3_4"
+    chnmix aRR, "rom3_3"
 
 endin

@@ -10,6 +10,7 @@
 
 #include "sspPlayTask.h"
 #include "access/sspLogging.h"
+#include "access/sspDebug.h"
 
 sspPlayTask::sspPlayTask()
 	: sspPlayer(), player_(), condition_(), volume_factor_(), messages_()
@@ -42,11 +43,13 @@ void sspPlayTask::stop()
 
 void sspPlayTask::onFinished()
 {
+	DBOUT("Ending " << std::string(getName()).c_str() << "\n")
 	messages_[Messages::End]->send();
 	if (auto ptr = getSendChannel().lock()) {
 		ptr->setAssigned(false);
 	}
 	sspPlayer::onFinished();
+	DBOUT("Exiting " << std::string(getName()).c_str() << "\n")
 	messages_[Messages::Exit]->send();
 }
 
@@ -95,6 +98,8 @@ bool sspPlayTask::run()
 
 bool sspPlayTask::execute(bool run_now)
 {
+	DBOUT("Enter " << std::string(getName()).c_str()  << "\n")
+
 	messages_[Messages::Enter]->send();
 
 	if (run_now) {
@@ -108,9 +113,11 @@ bool sspPlayTask::execute(bool run_now)
 	}
 
 	if (is_playing_) {
+		DBOUT("Playing " << std::string(getName()).c_str() << "\n")
 		messages_[Messages::Start]->send();
 	}
 	else {
+		DBOUT("Exiting " << std::string(getName()).c_str() << "\n")
 		sspPlayer::onFinished();
 		messages_[Messages::Exit]->send();
 	}

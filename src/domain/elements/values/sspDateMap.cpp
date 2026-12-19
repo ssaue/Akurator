@@ -11,6 +11,9 @@
 #include "sspDateMap.h"
 #include "access/sspLogging.h"
 
+#undef min
+#undef max
+
 using namespace boost::gregorian;
 
 sspDateMap::sspDateMap()

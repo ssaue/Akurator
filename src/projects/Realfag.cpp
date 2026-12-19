@@ -698,14 +698,14 @@ void Realfag::buildYellowLayer(sspDomainData* domain)
     speed->setHigh(fast);
     domain->getValues().push_back(speed);
 
-    // Room selector (2 or 3)
+    // Room selector (1 or 2)
     auto val = std::make_shared<sspBasicValue>();
     val->setName("2.0");
     val->setValue(2.0);
     domain->getValues().push_back(val);
 
     auto room = std::make_shared<sspRandomValue>();
-    room->setName("Room 2-3");
+    room->setName("Room 1-2");
     room->setLow(domain->getValues()[1]);
     room->setHigh(val);
     room->setRandomInt(true);
@@ -1700,6 +1700,23 @@ void Realfag::buildStartList(sspDomainData* domain)
     msg_recv->setReceiver(domain->getTimelines()[2]);
     msglist->add(std::move(msg_recv));
 
+    // Bellnoise
+
+    start_val.reset(new sspBasicValue());
+    start_val->setName("621");
+    start_val->setValue(621);
+    domain->getValues().push_back(start_val);
+
+    msg_recv.reset(new sspMessageWithReceiver());
+    {
+        sspMessage& msg = msg_recv->getMessage();
+        msg.setTask(domain->getPlaytasks()[0]);
+        msg.setTime(start_val);   // Start after 621 second
+        msg.setType(sspMessage::Type::Load);
+    }
+    msg_recv->setReceiver(domain->getTimelines()[2]);
+    msglist->add(std::move(msg_recv));
+
     // Smalband1
 
     start_val.reset(new sspBasicValue());
@@ -1733,8 +1750,6 @@ void Realfag::buildStartList(sspDomainData* domain)
     }
     msg_recv->setReceiver(domain->getTimelines()[2]);
     msglist->add(std::move(msg_recv));
-
-    // TODO: Bellnoise is not given a start time
 
     // Hardkort05
 
@@ -1911,11 +1926,16 @@ void Realfag::buildTriggerList(sspDomainData* domain)
     trigger_mute->setChange(sspTrigger::Trigger::False);
     domain->getConditionals().push_back(trigger_mute);
 
+    auto fade_time = std::make_shared<sspBasicValue>();
+    fade_time->setName("5");
+    fade_time->setValue(5);
+    domain->getValues().push_back(fade_time);
+
     // Mute message
     auto msg_recv = std::make_unique<sspMessageWithReceiver>();
     {
         sspMessage& msg = msg_recv->getMessage();
-        msg.setTime(domain->getValues()[0]);
+        msg.setTime(fade_time);
         msg.setType(sspMessage::Type::Mute);
     }
     msg_recv->setReceiver(domain->getTimelines()[2]);
@@ -1933,7 +1953,7 @@ void Realfag::buildTriggerList(sspDomainData* domain)
 	msg_recv.reset(new sspMessageWithReceiver());
 	{
 		sspMessage& msg = msg_recv->getMessage();
-		msg.setTime(domain->getValues()[0]);
+		msg.setTime(fade_time);
 		msg.setType(sspMessage::Type::Unmute);
 	}
 	msg_recv->setReceiver(domain->getTimelines()[2]);

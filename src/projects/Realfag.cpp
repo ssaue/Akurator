@@ -326,7 +326,7 @@ void Realfag::buildBlueLayer(sspDomainData* domain)
     domain->getValues().push_back(val);
 
     auto room = std::make_shared<sspRandomValue>();
-    val->setName("Room 1 - 3");
+    room->setName("Room 1 - 3");
     room->setLow(domain->getValues()[1]);
     room->setHigh(val);
     room->setRandomInt(true);
@@ -1631,10 +1631,10 @@ void Realfag::buildNeonLayer(sspDomainData* domain)
     off_msg.reset(new sspConditionalMsgList());
     off_msg->add(domain->getConditionals()[8], msglist);
 
-    for (int i = 6; i < 10; ++i) {
-        auto& yellow_task = domain->getPlaytasks()[i];
-        yellow_task->setMessageList(sspPlayTask::Messages::Start, on_msg);
-        yellow_task->setMessageList(sspPlayTask::Messages::End, off_msg);
+    for (int i = 10; i < 15; ++i) {
+        auto& red_task = domain->getPlaytasks()[i];
+        red_task->setMessageList(sspPlayTask::Messages::Start, on_msg);
+        red_task->setMessageList(sspPlayTask::Messages::End, off_msg);
     }
 }
 

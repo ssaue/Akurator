@@ -70,10 +70,10 @@ next:
     kgoto next
   endif
 
-  ; Distribution rooms. Parameters: Audio file path, movement speed and room (2 or 3)
+  ; Distribution rooms. Parameters: Audio file path, movement speed and room (1 or 2)
   kk OSClisten gi_osc_handle, "/play/rommene", "iisff", kBusID, kChID, Sfile, kArg1, kArg2
   if (kk == 1 && kBusID < giBuses && kChID < giChannels) then
-    kRoom = int(kArg1)
+    kRoom = int(kArg2)
 		String sprintfk "i \"Rommene\" 0 1 %d %d \"%s\" %f %d", kBusID, kChID, Sfile, kArg1, kRoom
     printks("%s\n", 1, String)
 		scoreline String, 1
@@ -335,6 +335,7 @@ f 0 z ; run "forever"
 e
 </CsScore>
 </CsoundSynthesizer>
+
 
 
 

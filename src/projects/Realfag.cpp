@@ -221,7 +221,7 @@ void Realfag::buildTimelineHierarchy(sspDomainData* domain)
     auto midi_stream = std::make_shared<sspStream>();
     midi_stream->setName("Neon stream");
     midi_stream->setTimeFactor(domain->getValues()[1]);
-    midi_stream->setMaxTasks(10, 1);     // Should be no limit
+    midi_stream->setMaxTasks(0, 0);     // No limit
     domain->getTimelines().push_back(midi_stream);
     root_children.push_back(midi_stream);
 

@@ -48,6 +48,9 @@ public:
 	unsigned int getMaxActive() const { return max_active_; }
 	unsigned int getMaxWaiting() const { return max_waiting_; }
 
+protected:
+	bool mute_by_pausing_ = true;	// If true, mute by pausing the stream
+
 private:
 	void play(std::weak_ptr<sspPlayTask> task);
 	virtual bool replace(std::weak_ptr<sspPlayTask> task, std::weak_ptr<sspPlayTask> old_task);

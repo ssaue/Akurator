@@ -73,12 +73,16 @@ void sspStream::handleMessage(const sspMessage& msg)
 	case sspMessage::Type::Mute:
 	case sspMessage::Type::Solo:
 	case sspMessage::Type::MuteOnSolo:
-		running_ = false;
+		if (mute_by_pausing_) {
+			running_ = false;
+		}
 		break;
 	case sspMessage::Type::Unmute:
 	case sspMessage::Type::Unsolo:
 	case sspMessage::Type::UnmuteOnSolo:
-		running_ = true;
+		if (mute_by_pausing_) {
+			running_ = true;
+		}
 		break;
 	default:
 		break;

@@ -1,10 +1,10 @@
 <CsoundSynthesizer>
 <CsOptions>
--odac0
+-odac2
 </CsOptions>
 <CsInstruments>
 
-sr 	= 	44100
+sr 	= 	48000
 ksmps 	= 	32
 nchnls 	= 	2
 0dbfs = 1
@@ -310,19 +310,19 @@ instr Outputfilters
     ; Channel 20 is not in use
 
 		a21	chnget "vegg_1"
-		outch 21, a21
+		outch 1, a21
 		chnclear "vegg_1"
 		
 		a22	chnget "vegg_2"
-		outch 22, a22
+		outch 2, a22
 		chnclear "vegg_2"
 
 		a23	chnget "vegg_3"
-		outch 23, a23
+		outch 1, a23
 		chnclear "vegg_3"
 
 		a24	chnget "vegg_4"
-		outch 24, a24
+		outch 2, a24
 		chnclear "vegg_4"
 		
 endin
@@ -335,6 +335,7 @@ f 0 z ; run "forever"
 e
 </CsScore>
 </CsoundSynthesizer>
+
 
 
 

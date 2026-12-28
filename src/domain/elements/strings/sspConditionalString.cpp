@@ -30,7 +30,7 @@ std::string sspConditionalString::getString() const
 	return ptr ? ptr->getString() : std::string("");
 }
 
-bool sspConditionalString::verify(int & nErrors, int & nWarnings) const
+bool sspConditionalString::verify(int & nErrors, int &) const
 {
 	bool bReturn = true;
 
@@ -40,9 +40,6 @@ bool sspConditionalString::verify(int & nErrors, int & nWarnings) const
 
 	if (strings_.empty()) {
 		SSP_LOG_WRAPPER_ERROR(nErrors, bReturn, "{}: No strings", getName());
-	}
-	else if (strings_.size() == 1) {
-		SSP_LOG_WRAPPER_WARNING(nWarnings, bReturn, "{}: Only one string", getName());
 	}
 	for (auto&& cond : conditionals_) {
 		if (cond.expired()) {

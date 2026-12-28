@@ -16,6 +16,7 @@
 sspAudioStream::sspAudioStream()
     : sspStream(), volume_factor_(), bus_(), updater_(sspStreamBus::volume_time_s)
 {
+	mute_by_pausing_ = false;   // sspAudioStream should not pause when muted, but instead fade out the bus volume
     updater_.initialize(false);
 }
 

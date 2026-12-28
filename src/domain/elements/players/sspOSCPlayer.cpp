@@ -24,7 +24,7 @@ bool sspOSCPlayer::start(std::weak_ptr<sspSendChannel> channel, std::weak_ptr<ss
 		return false;
 
 	std::string addr = addr_ptr->getString();
-	DBOUT("Send " << addr.c_str() << "\n")
+	DBOUT("start OSCplayer for " << addr.c_str() << "\n")
 
 	std::vector<sspSendChannel::ArgumentType> arguments;
 	auto path_ptr = path_.lock();
@@ -37,6 +37,7 @@ bool sspOSCPlayer::start(std::weak_ptr<sspSendChannel> channel, std::weak_ptr<ss
 	}
 
 	if (auto chan_ptr = channel.lock()) {
+		DBOUT("Send " << addr.c_str() << "\n")
 		setSendChannel(channel);
 		setResponder(responder);
 		chan_ptr->setResponder(weak_from_this());

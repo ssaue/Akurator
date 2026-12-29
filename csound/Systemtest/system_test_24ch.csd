@@ -57,7 +57,7 @@ endin
 ; Syntax: i 1  start_time  duration(-1 = infinite)  start_chan  end_chan  [step_sec]
 
 ; Loop continuously over channels 9 through 16 at 0.8s per speaker
-i 1 0 -1 1 4 0.8
+i 1 0 -1 1 8 0.8
 f 0 z ; run "forever"
 e
 
@@ -67,6 +67,7 @@ e
 ; i 1 0 -1 4 4 1.0     ; Pulse a single speaker (channel 4) repeatedly
 </CsScore>
 </CsoundSynthesizer>
+
 
 
 <bsbPanel>

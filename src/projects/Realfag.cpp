@@ -1660,7 +1660,7 @@ void Realfag::buildStartList(sspDomainData* domain)
     {
         sspMessage& msg = msg_recv->getMessage();
         msg.setTask(domain->getPlaytasks()[3]);
-        msg.setTime(domain->getValues()[1]);   // Start after 1 second
+        msg.setTime(domain->getValues()[21]);   // Start after 2 seconds
         msg.setType(sspMessage::Type::Load);
     }
     msg_recv->setReceiver(domain->getTimelines()[2]);

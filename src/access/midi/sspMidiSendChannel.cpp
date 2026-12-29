@@ -10,6 +10,8 @@
 
 #include "sspMidiSendChannel.h"
 #include "domain/core/sspDomainPrimitives.h"
+#include "access/sspDebug.h"
+
 
 sspMidiSendChannel::~sspMidiSendChannel()
 {
@@ -30,6 +32,11 @@ void sspMidiSendChannel::sendMessage(std::string, ArgumentVector arguments)
 
 		bytes.push_back(static_cast<juce::uint8>(value));
 	}
+	DBOUT("Sending message: ");
+	for (const auto& byte : bytes) {
+		DBOUT("b" << static_cast<int>(byte) << " ");
+	}
+	DBOUT(", total " << bytes.size() << " bytes\n");
 
 	if (!bytes.empty())
 	{

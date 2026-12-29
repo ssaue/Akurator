@@ -19,7 +19,7 @@ cont1:
 			 ktrig = 0
 
 cont2:
-		kamp = gkChVol[iChID] * gkChFade[iChID] * gkBusVol[iBusID] * gkBusFade[iBusID] * 0.5
+		kamp = gkChVol[iChID] * gkChFade[iChID] * gkBusVol[iBusID] * gkBusFade[iBusID] * 10.0
 		a1 soundin p6
 		denorm a1
 		aSnd = kamp * a1

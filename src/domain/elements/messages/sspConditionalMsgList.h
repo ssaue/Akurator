@@ -30,7 +30,7 @@ public:
 	sspConditionalMsgList();
 	sspConditionalMsgList(const sspConditionalMsgList& obj) = delete;
 	sspConditionalMsgList& operator= (const sspConditionalMsgList& obj) = delete;
-	virtual ~sspConditionalMsgList() {}
+	~sspConditionalMsgList() = default;
 
 	bool verify(int& nErrors, int& nWarnings) const;
 

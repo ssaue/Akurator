@@ -30,7 +30,7 @@ class sspSharedVector : public std::vector<std::shared_ptr<T>>
 
 public:
 	sspSharedVector() : std::vector<std::shared_ptr<T>>() {}
-	virtual ~sspSharedVector() {}
+	~sspSharedVector() = default;
 };
 
 template <typename T>
@@ -46,6 +46,6 @@ class sspWeakVector : public std::vector<std::weak_ptr<T>>
 
 public:
 	sspWeakVector() : std::vector<std::weak_ptr<T>>() {}
-	virtual ~sspWeakVector() {}
+	~sspWeakVector() = default;
 };
 

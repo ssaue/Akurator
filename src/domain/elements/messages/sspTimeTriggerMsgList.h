@@ -33,7 +33,7 @@ public:
 	sspTimeTriggerMsgList();
 	sspTimeTriggerMsgList(const sspTimeTriggerMsgList& obj) = delete;
 	sspTimeTriggerMsgList& operator= (const sspTimeTriggerMsgList& obj) = delete;
-	virtual ~sspTimeTriggerMsgList() {}
+	~sspTimeTriggerMsgList() = default;
 
 	bool verify(int& nErrors, int& nWarnings) const;
 

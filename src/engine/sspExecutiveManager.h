@@ -24,6 +24,7 @@ class sspExecutiveManager : public juce::Timer
 {
 	std::unique_ptr<sspPlayManager> play_manager_;
 	std::unique_ptr<sspInputManager> input_manager_;
+	std::unique_ptr<sspResetManager> reset_manager_;
 
 public:
 	enum class Startup : int { DoNothing, Initialize, Play };
@@ -62,7 +63,6 @@ public:
 private:
 	virtual void timerCallback() override;
 	bool isPlayInterval() const;
-	
+
 	Error last_error_ = Error::None;
-	std::unique_ptr<sspResetManager> reset_manager_;
 };

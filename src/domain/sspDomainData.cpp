@@ -21,11 +21,20 @@
 std::vector<double> sspDomainData::value_properties_s;
 
 sspDomainData::sspDomainData()
-	: values_(), conditionals_(), strings_(), players_(), tasks_(), timelines_(), inputs_()
+	: values_()
+	, conditionals_()
+	, strings_()
+	, players_()
+	, tasks_()
+	, timelines_()
+	, inputs_()
 	, start_messages_(std::make_shared<sspConditionalMsgList>())
 	, trigger_messages_(std::make_shared<sspTriggerMsgList>())
 	, clock_messages_(std::make_shared<sspTimeTriggerMsgList>())
-	, input_values_(), input_conditionals_(), output_values_(), output_conditionals_()
+	, input_values_()
+	, output_values_()
+	, input_conditionals_()
+	, output_conditionals_()
 {
 }
 

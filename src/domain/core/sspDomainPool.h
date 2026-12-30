@@ -28,7 +28,7 @@ class sspDomainPool : public sspSharedVector<T>
 
 public:
 	sspDomainPool();
-	virtual ~sspDomainPool() {}
+	~sspDomainPool() = default;
 
 	bool verify(int& nErrors, int& nWarnings) const;
 };

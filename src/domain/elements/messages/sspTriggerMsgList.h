@@ -28,7 +28,7 @@ public:
 	sspTriggerMsgList();
 	sspTriggerMsgList(const sspTriggerMsgList& obj) = delete;
 	sspTriggerMsgList& operator= (const sspTriggerMsgList& obj) = delete;
-	virtual ~sspTriggerMsgList() {}
+	~sspTriggerMsgList() = default;
 
 	bool verify(int& nErrors, int& nWarnings) const;
 
